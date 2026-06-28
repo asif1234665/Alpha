@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha – Job Swiper & Resume Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <h1>Alpha</h1>
+    <nav>
+      <button class="nav-btn" data-section="jobs">Jobs</button>
+      <button class="nav-btn" data-section="resume">Resume Builder</button>
+      <button class="nav-btn" data-section="assistant">AI Assistant</button>
+    </nav>
+  </header>
+
+  <!-- Sections -->
+  <main>
+    <!-- Jobs Section -->
+    <section id="jobs" class="section active">
+      <div class="job-card-container"></div>
+      <div class="job-controls">
+        <button id="skipBtn">❌ Skip</button>
+        <button id="likeBtn">✅ Like</button>
+      </div>
+    </section>
+
+    <!-- Resume Builder Section -->
+    <section id="resume" class="section">
+      <form id="resumeForm">
+        <h2>Personal Info</h2>
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="text" name="phone" placeholder="Phone" />
+        <h2>Experience</h2>
+        <textarea name="experience" placeholder="List your experience" rows="4"></textarea>
+        <h2>Education</h2>
+        <textarea name="education" placeholder="Your education" rows="3"></textarea>
+        <h2>Skills</h2>
+        <textarea name="skills" placeholder="Comma‑separated skills" rows="2"></textarea>
+        <button type="submit">Generate Resume</button>
+      </form>
+      <iframe id="resumePreview" class="preview" src="resume.html" sandbox></iframe>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section id="assistant" class="section">
+      <div class="chat-window" id="chatWindow"></div>
+      <input type="text" id="chatInput" placeholder="Ask me about a job, your resume, etc..." />
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

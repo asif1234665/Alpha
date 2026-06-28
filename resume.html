@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha – Generated Resume</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #fff; color: #111; font-family: 'Inter', sans-serif; padding: 2rem; }
+    .resume { max-width: 800px; margin: auto; }
+    .section { margin-bottom: 1.5rem; }
+    h2 { border-bottom: 2px solid #4a90e2; padding-bottom: 0.2rem; color: #4a90e2; }
+    .item { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <h1 id="name"></h1>
+    <p id="contact"></p>
+    <div class="section" id="experience-section">
+      <h2>Experience</h2>
+      <div id="experience"></div>
+    </div>
+    <div class="section" id="education-section">
+      <h2>Education</h2>
+      <div id="education"></div>
+    </div>
+    <div class="section" id="skills-section">
+      <h2>Skills</h2>
+      <div id="skills"></div>
+    </div>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('resumeData') || '{}');
+    // Populate basic fields
+    document.getElementById('name').textContent = data.name || data.fullName || '';
+    const contact = [];
+    if (data.email) contact.push(data.email);
+    if (data.phone) contact.push(data.phone);
+    if (data.location) contact.push(data.location);
+    document.getElementById('contact').textContent = contact.join(' | ');
+
+    // Helper to split multiline blocks
+    const splitLines = (txt) => (txt || '').split('\n').filter(l => l.trim());
+
+    // Experience
+    const expDiv = document.getElementById('experience');
+    splitLines(data.experience).forEach(line => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.textContent = line;
+      expDiv.appendChild(div);
+    });
+
+    // Education
+    const eduDiv = document.getElementById('education');
+    splitLines(data.education).forEach(line => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.textContent = line;
+      eduDiv.appendChild(div);
+    });
+
+    // Skills – treat as comma‑separated list
+    const skillsDiv = document.getElementById('skills');
+    const skills = (data.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+    skills.forEach(skill => {
+      const span = document.createElement('span');
+      span.textContent = skill;
+      span.style.display = 'inline-block';
+      span.style.marginRight = '0.8rem';
+      span.style.padding = '0.2rem 0.4rem';
+      span.style.background = 'rgba(74,144,226,0.1)';
+      span.style.borderRadius = '4px';
+      skillsDiv.appendChild(span);
+    });
+  </script>
+</body>
+</html>

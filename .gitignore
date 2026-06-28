@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+alpha-webapp/*.log

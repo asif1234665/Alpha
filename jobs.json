@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Frontend Engineer",
+    "company": "TechNova",
+    "location": "Remote",
+    "description": "Build responsive web interfaces with React and modern CSS. Work closely with designers and product managers."
+  },
+  {
+    "title": "Data Analyst",
+    "company": "DataPulse",
+    "location": "New York, NY",
+    "description": "Analyze large datasets, create dashboards, and provide actionable insights. Proficiency in SQL and Python required."
+  },
+  {
+    "title": "Product Manager",
+    "company": "InnoVent",
+    "location": "San Francisco, CA",
+    "description": "Define product roadmaps, prioritize features, and coordinate cross‑functional teams. Experience in SaaS preferred."
+  }
+]
